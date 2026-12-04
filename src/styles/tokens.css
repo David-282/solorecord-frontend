@@ -1,0 +1,21 @@
+:root {
+  --brand: #1E2A78;
+  --brand-soft-text: #C7CCF0;
+  --ink: #151B4A;
+  --ink-muted: #4B5489;
+  --label: #3F4A85;
+  --field-bg: #EFF1FA;
+  --field-border: #8F98CC;
+  --danger: #B42318;
+  --danger-bg: #FEF3F2;
+  --radius-field: 10px;
+  --radius-button: 12px;
+  --font: 'Manrope', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: #fff;
+}
