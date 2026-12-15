@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom';
 import AuthLayout from '../components/AuthLayout';
 import Field from '../components/Field';
 import { activateAccount, requestActivationCode } from '../services/auth';
-
-const STEPS = ['Submit this application', 'We review your licence', 'Activate with an emailed code'];
+import { activate as text, common } from '../strings';
 
 export default function Activate() {
   const [step, setStep] = useState('email'); // 'email' | 'code' | 'done'
@@ -24,9 +23,9 @@ export default function Activate() {
     try {
       await requestActivationCode(email.trim());
       setStep('code');
-      setInfo('If this account is awaiting activation, a code has been sent to your email.');
+      setInfo(text.codeSent);
     } catch (err) {
-      setError(err.message);
+      setError(err.message || common.fallbackError);
     } finally {
       setBusy(false);
     }
@@ -35,31 +34,31 @@ export default function Activate() {
   async function activate(e) {
     e.preventDefault();
     setError('');
-    if (password.length < 8) return setError('Your password must be at least 8 characters.');
-    if (password !== confirm) return setError('The two passwords do not match.');
+    if (password.length < 8) return setError(text.passwordTooShort);
+    if (password !== confirm) return setError(text.passwordMismatch);
     setBusy(true);
     try {
       await activateAccount({ email: email.trim(), otp: otp.trim(), password });
       setStep('done');
     } catch (err) {
-      setError(err.message);
+      setError(err.message || common.fallbackError);
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <AuthLayout headline="Welcome to SoloRecord." lead="Your application is approved. Verify your email with a one-time code and set your own password."
-      steps={STEPS} activeStep={2} footer={<>Back to <Link to="/login">sign in</Link></>}>
-      <h1 className="auth__title">Activate your account</h1>
+    <AuthLayout headline={text.headline} lead={text.lead}
+      footer={<>{text.backTo} <Link to="/login">{text.signInLink}</Link></>}>
+      <h1 className="auth__title">{text.title}</h1>
 
       {step === 'email' && (
         <>
-          <p className="auth__sub">Enter the email address the decision was sent to.</p>
+          <p className="auth__sub">{text.emailStepSub}</p>
           <form onSubmit={sendCode} noValidate>
             {error && <p className="alert" role="alert">{error}</p>}
-            <Field label="Email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-            <button className="btn" type="submit" disabled={busy || !email.trim()}>{busy ? 'Sending…' : 'Send code'}</button>
+            <Field label={text.emailLabel} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <button className="btn" type="submit" disabled={busy || !email.trim()}>{busy ? text.sending : text.sendCode}</button>
           </form>
         </>
       )}
@@ -69,24 +68,24 @@ export default function Activate() {
           <p className="auth__sub">{info}</p>
           <form onSubmit={activate} noValidate>
             {error && <p className="alert" role="alert">{error}</p>}
-            <Field label="Email" type="email" value={email} readOnly />
-            <Field label="Code" inputMode="numeric" autoComplete="one-time-code" value={otp} onChange={(e) => setOtp(e.target.value)} />
-            <Field label="New password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-            <Field label="Confirm password" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
-            <button className="btn" type="submit" disabled={busy || !otp.trim() || !password}>{busy ? 'Activating…' : 'Activate account'}</button>
+            <Field label={text.emailLabel} type="email" value={email} readOnly />
+            <Field label={text.codeLabel} inputMode="numeric" autoComplete="one-time-code" value={otp} onChange={(e) => setOtp(e.target.value)} />
+            <Field label={text.newPassword} type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <Field label={text.confirmPassword} type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
+            <button className="btn" type="submit" disabled={busy || !otp.trim() || !password}>{busy ? text.activating : text.activateAccount}</button>
           </form>
           <p className="hint">
-            <button type="button" className="link-btn" onClick={sendCode} disabled={busy}>Send a new code</button>
+            <button type="button" className="link-btn" onClick={sendCode} disabled={busy}>{text.sendNewCode}</button>
             {' · '}
-            <button type="button" className="link-btn" onClick={() => { setStep('email'); setError(''); }}>Use a different email</button>
+            <button type="button" className="link-btn" onClick={() => { setStep('email'); setError(''); }}>{text.differentEmail}</button>
           </p>
         </>
       )}
 
       {step === 'done' && (
         <>
-          <p className="auth__sub">Your account is active. You can now sign in with your email and new password.</p>
-          <Link className="btn btn--link" to="/login">Go to sign in</Link>
+          <p className="auth__sub">{text.done}</p>
+          <Link className="btn btn--link" to="/login">{text.goToSignIn}</Link>
         </>
       )}
     </AuthLayout>
