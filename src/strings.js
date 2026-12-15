@@ -73,6 +73,7 @@ export const activate = {
   title: 'Activate your account',
   emailStepSub: 'Enter the email address your account was created for.',
   codeSent: "If an account is waiting for activation, we've sent a code to that email.",
+  codeResent: "We've sent a new code. Use the latest one.",
   emailLabel: 'Email',
   codeLabel: 'Code',
   newPassword: 'New password',
