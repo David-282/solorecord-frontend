@@ -17,6 +17,9 @@ a { color: var(--brand); }
 .field__row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
 .field__label { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
 .input { width: 100%; padding: 15px 16px; font: inherit; color: var(--ink); background: var(--field-bg); border: 1px solid var(--field-border); border-radius: var(--radius-field); }
+.skip-link { position: absolute; top: 8px; left: 8px; z-index: 10; padding: 10px 16px; color: var(--brand); background: #fff; border-radius: var(--radius-field); font-weight: 800; transform: translateY(-200%); }
+.skip-link:focus { transform: none; outline: 3px solid #7C89E6; outline-offset: 2px; }
+main:focus { outline: none; }
 .input[aria-invalid="true"] { border-color: var(--danger); }
 .field__error { margin: 6px 0 0; color: var(--danger); font-size: 13px; font-weight: 600; }
 .input:focus-visible, .btn:focus-visible { outline: 3px solid #7C89E6; outline-offset: 2px; }

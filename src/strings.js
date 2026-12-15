@@ -7,6 +7,7 @@ export const common = {
   tryAgain: 'Try again',
   signIn: 'Sign in',
   signOut: 'Sign out',
+  skipToContent: 'Skip to main content',
   backToSignIn: 'Back to sign in',
   fallbackError:
     "We couldn't complete that. Try again, and contact your facility administrator if it keeps happening.",
