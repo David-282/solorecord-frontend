@@ -56,8 +56,8 @@ export default function Apply() {
       setError(text.fillEveryField);
       return;
     }
-    const { stateId, ...payload } = values; // the API only needs the LGA
-    void stateId;
+    const payload = { ...values };
+    delete payload.stateId; // the API only needs the LGA
     setBusy(true);
     try {
       const res = await applyForFacility(payload);
