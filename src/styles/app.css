@@ -37,7 +37,7 @@ a { color: var(--brand); }
   .steps { display: none; }
   .row2 { grid-template-columns: 1fr; gap: 0; }
   .auth__headline { margin-top: 28px; font-size: 32px; }
-  .auth__foot { display: none; }
+  .auth__foot { margin-top: 24px; padding-top: 0; }
   .auth__main { padding: 32px 24px; }
 }
 
