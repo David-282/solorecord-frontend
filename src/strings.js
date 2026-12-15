@@ -112,6 +112,12 @@ export const admin = {
   rejected: (name) => `Rejected ${name}.`,
 };
 
+export const notFound = {
+  title: 'Page not found',
+  sub: "That page doesn't exist or has moved.",
+  goHome: 'Go to the home page',
+};
+
 export const home = {
   title: 'Welcome',
   comingSoon: (role) => `${role} tools are coming soon.`,
