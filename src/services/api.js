@@ -1,3 +1,5 @@
+import { common } from '../strings';
+
 const BASE = '/api/v1';
 const SESSION_KEY = 'solorecord.session';
 
@@ -46,7 +48,7 @@ export async function request(path, { method = 'GET', body, auth = true } = {}) 
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError(0, 'Cannot reach the server. Check your connection and try again.');
+    throw new ApiError(0, common.networkError);
   }
 
   const text = await res.text();
@@ -63,7 +65,7 @@ export async function request(path, { method = 'GET', body, auth = true } = {}) 
     const message =
       typeof data === 'string'
         ? data
-        : data?.message || data?.error || 'Something went wrong. Please try again.';
+        : data?.message || data?.error || common.fallbackError;
     if (res.status === 401 && auth && session) {
       clearSession();
       window.dispatchEvent(new Event(SIGNED_OUT_EVENT));

@@ -1,5 +1,7 @@
 import { Navigate } from 'react-router-dom';
+import { ROLE_LABELS } from '../constants';
 import { useAuth } from '../hooks/useAuth';
+import { home as text } from '../strings';
 
 // Sends each role to its own landing page. Roles without a page yet see a placeholder.
 export default function Home() {
@@ -9,8 +11,8 @@ export default function Home() {
 
   return (
     <>
-      <h1 className="page-title">Welcome</h1>
-      <p className="page-sub">Your dashboard will appear here in the next step.</p>
+      <h1 className="page-title">{text.title}</h1>
+      <p className="page-sub">{text.comingSoon(ROLE_LABELS[session.role] ?? session.role)}</p>
     </>
   );
 }

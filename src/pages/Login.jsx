@@ -4,13 +4,15 @@ import AuthLayout from '../components/AuthLayout';
 import Field from '../components/Field';
 import { useAuth } from '../hooks/useAuth';
 import { ApiError } from '../services/api';
+import { auth, common, login as text } from '../strings';
 
 function friendlyError(err) {
   if (err instanceof ApiError) {
-    if (err.status === 401) return 'Email or password is incorrect.';
+    if (err.status === 401) return text.wrongCredentials;
+    if (err.status === 403) return text.inactiveAccount;
     return err.message;
   }
-  return 'Something went wrong. Please try again.';
+  return common.fallbackError;
 }
 
 export default function Login() {
@@ -41,23 +43,29 @@ export default function Login() {
 
   return (
     <AuthLayout
-      headline="One record for every patient, at your facility."
-      lead="Sign in to view and update patient records, visits and results."
-      footer={<>Facility not registered yet? <Link to="/apply">Apply here</Link><br />Already approved? <Link to="/activate">Activate your account</Link></>}
+      headline={auth.headline}
+      lead={text.lead}
+      footer={
+        <>
+          {text.notRegistered} <Link to="/apply">{text.applyLink}</Link>
+          <br />
+          {text.approved} <Link to="/activate">{text.activateLink}</Link>
+        </>
+      }
     >
-      <h1 className="auth__title">Sign in</h1>
-      <p className="auth__sub">Use your email and password.</p>
+      <h1 className="auth__title">{text.title}</h1>
+      <p className="auth__sub">{text.sub}</p>
       <form onSubmit={handleSubmit} noValidate>
         {error && <p className="alert" role="alert">{error}</p>}
-        <Field label="Email" type="email" autoComplete="username" placeholder="name@facility.org"
+        <Field label={text.emailLabel} type="email" autoComplete="username" placeholder={text.emailPlaceholder}
           value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <Field label="Password" type="password" autoComplete="current-password" placeholder="Enter your password"
+        <Field label={text.passwordLabel} type="password" autoComplete="current-password" placeholder={text.passwordPlaceholder}
           value={password} onChange={(e) => setPassword(e.target.value)} required />
         <button className="btn" type="submit" disabled={busy || !email || !password}>
-          {busy ? 'Signing in…' : 'Sign in'}
+          {busy ? text.submitting : text.submit}
         </button>
       </form>
-      <p className="hint">Need access? Ask your facility administrator.</p>
+      <p className="hint">{text.hint}</p>
     </AuthLayout>
   );
 }

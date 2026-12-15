@@ -1,6 +1,7 @@
 import { Link, Outlet } from 'react-router-dom';
 import { ROLE_LABELS } from '../constants';
 import { useAuth } from '../hooks/useAuth';
+import { common } from '../strings';
 
 // Top bar shared by every signed-in page.
 export default function AppShell() {
@@ -18,7 +19,7 @@ export default function AppShell() {
         <div className="topbar__right">
           <span className="badge">{ROLE_LABELS[session.role] ?? session.role}</span>
           <span className="topbar__email">{session.email}</span>
-          <button className="btn btn--ghost" onClick={logout}>Sign out</button>
+          <button className="btn btn--ghost" onClick={logout}>{common.signOut}</button>
         </div>
       </header>
       <main className="app__main">
