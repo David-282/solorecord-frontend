@@ -22,8 +22,8 @@ export default function Activate() {
     setBusy(true);
     try {
       await requestActivationCode(email.trim());
+      setInfo(step === 'code' ? text.codeResent : text.codeSent);
       setStep('code');
-      setInfo(text.codeSent);
     } catch (err) {
       setError(err.message || common.fallbackError);
     } finally {
@@ -65,11 +65,11 @@ export default function Activate() {
 
       {step === 'code' && (
         <>
-          <p className="auth__sub">{info}</p>
+          <p className="auth__sub" role="status">{info}</p>
           <form onSubmit={activate} noValidate>
             {error && <p className="alert" role="alert">{error}</p>}
             <Field label={text.emailLabel} type="email" value={email} readOnly />
-            <Field label={text.codeLabel} inputMode="numeric" autoComplete="one-time-code" value={otp} onChange={(e) => setOtp(e.target.value)} />
+            <Field label={text.codeLabel} inputMode="numeric" autoComplete="one-time-code" value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))} />
             <Field label={text.newPassword} type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
             <Field label={text.confirmPassword} type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
             <button className="btn" type="submit" disabled={busy || !otp.trim() || !password}>{busy ? text.activating : text.activateAccount}</button>

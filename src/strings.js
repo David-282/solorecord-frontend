@@ -7,6 +7,7 @@ export const common = {
   tryAgain: 'Try again',
   signIn: 'Sign in',
   signOut: 'Sign out',
+  skipToContent: 'Skip to main content',
   backToSignIn: 'Back to sign in',
   fallbackError:
     "We couldn't complete that. Try again, and contact your facility administrator if it keeps happening.",
@@ -57,7 +58,17 @@ export const apply = {
   adminPhone: 'Phone',
   submit: 'Submit application',
   submitting: 'Submitting…',
-  fillEveryField: 'Fill in every field.',
+  adminPhonePlaceholder: '08012345678',
+  fieldErrors: {
+    facilityName: 'Enter the facility name.',
+    licenseNumber: 'Enter the licence number.',
+    stateId: 'Select a state.',
+    lgaId: 'Select an LGA.',
+    addressLine: 'Enter the street address.',
+    adminFullName: "Enter the administrator's full name.",
+    adminEmail: 'Enter a valid email address.',
+    adminPhone: 'Enter a phone number.',
+  },
   statesLoadError: "Couldn't load the list of states. Reload the page and try again.",
   lgasLoadError: "Couldn't load the LGAs for that state. Select the state again to retry.",
   alreadyApproved: 'Already approved?',
@@ -73,6 +84,7 @@ export const activate = {
   title: 'Activate your account',
   emailStepSub: 'Enter the email address your account was created for.',
   codeSent: "If an account is waiting for activation, we've sent a code to that email.",
+  codeResent: "We've sent a new code. Use the latest one.",
   emailLabel: 'Email',
   codeLabel: 'Code',
   newPassword: 'New password',
@@ -110,6 +122,12 @@ export const admin = {
   reasonRequired: 'Give a reason so the applicant knows what to fix.',
   approved: (name) => `Approved ${name}.`,
   rejected: (name) => `Rejected ${name}.`,
+};
+
+export const notFound = {
+  title: 'Page not found',
+  sub: "That page doesn't exist or has moved.",
+  goHome: 'Go to the home page',
 };
 
 export const home = {
