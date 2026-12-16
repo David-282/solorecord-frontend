@@ -14,9 +14,6 @@ export const common = {
   networkError: "Can't reach SoloRecord. Check your connection and try again.",
 };
 
-// Shown on the Apply page only.
-export const steps = ['Submit application', 'Licence verification', 'Account activation'];
-
 export const auth = {
   headline: 'One record for every patient, at your facility.',
 };
@@ -41,9 +38,9 @@ export const login = {
 };
 
 export const apply = {
-  lead: 'Apply once. After review, your administrator activates the account and adds your clinical team.',
+  lead: 'Register your facility to start using SoloRecord.',
   title: 'Apply for your facility',
-  sub: 'Tell us about your facility and its administrator. All fields are required.',
+  sub: 'Tell us about your facility and yourself as its administrator. All fields are required.',
   facilityName: 'Facility name',
   licenceNumber: 'Licence number',
   state: 'State',
@@ -52,7 +49,7 @@ export const apply = {
   selectLga: 'Select LGA',
   selectStateFirst: 'Select a state first',
   streetAddress: 'Street address',
-  administrator: 'Administrator',
+  administrator: 'Your details',
   adminFullName: 'Full name',
   adminEmail: 'Email',
   adminPhone: 'Phone',
@@ -65,9 +62,9 @@ export const apply = {
     stateId: 'Select a state.',
     lgaId: 'Select an LGA.',
     addressLine: 'Enter the street address.',
-    adminFullName: "Enter the administrator's full name.",
+    adminFullName: 'Enter your full name.',
     adminEmail: 'Enter a valid email address.',
-    adminPhone: 'Enter a phone number.',
+    adminPhone: 'Enter your phone number.',
   },
   statesLoadError: "Couldn't load the list of states. Reload the page and try again.",
   lgasLoadError: "Couldn't load the LGAs for that state. Select the state again to retry.",

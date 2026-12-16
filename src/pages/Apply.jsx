@@ -5,7 +5,7 @@ import Field from '../components/Field';
 import SelectField from '../components/SelectField';
 import { applyForFacility } from '../services/facilities';
 import { getLgas, getStates } from '../services/locations';
-import { apply as text, auth, common, steps } from '../strings';
+import { apply as text, auth, common } from '../strings';
 
 const EMPTY = {
   facilityName: '', licenseNumber: '', stateId: '', lgaId: '', addressLine: '',
@@ -116,7 +116,7 @@ export default function Apply() {
 
   if (submitted) {
     return (
-      <AuthLayout headline={auth.headline} lead={text.lead} steps={steps} activeStep={1} footer={footer}>
+      <AuthLayout headline={auth.headline} lead={text.lead} footer={footer}>
         <h1 className="auth__title">{text.submittedTitle}</h1>
         <p className="auth__sub">{text.submittedNext(submitted.name, submitted.email)}</p>
         <Link className="btn btn--link" to="/login">{common.backToSignIn}</Link>
@@ -125,7 +125,7 @@ export default function Apply() {
   }
 
   return (
-    <AuthLayout headline={auth.headline} lead={text.lead} steps={steps} activeStep={0} footer={footer}>
+    <AuthLayout headline={auth.headline} lead={text.lead} footer={footer}>
       <h1 className="auth__title">{text.title}</h1>
       <p className="auth__sub">{text.sub}</p>
       <form ref={formRef} onSubmit={handleSubmit} noValidate>
