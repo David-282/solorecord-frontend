@@ -5,9 +5,31 @@ const SESSION_KEY = 'solorecord.session';
 
 export const SIGNED_OUT_EVENT = 'solorecord:signed-out';
 
+// Reads the expiry (seconds since the epoch) from a JWT without verifying it.
+// The server still verifies every token, this only saves a request we know will fail.
+function tokenExpiry(token) {
+  try {
+    const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(atob(payload)).exp ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function isTokenExpired(token) {
+  const exp = tokenExpiry(token);
+  return exp !== null && exp * 1000 <= Date.now();
+}
+
+// The saved session, or null when there is none or its token has expired.
 export function getSession() {
   try {
-    return JSON.parse(localStorage.getItem(SESSION_KEY));
+    const session = JSON.parse(localStorage.getItem(SESSION_KEY));
+    if (session?.token && isTokenExpired(session.token)) {
+      clearSession();
+      return null;
+    }
+    return session;
   } catch {
     return null;
   }
@@ -38,6 +60,11 @@ export async function request(path, { method = 'GET', body, auth = true } = {}) 
   if (body !== undefined) headers['Content-Type'] = 'application/json';
 
   const session = getSession();
+  if (auth && !session) {
+    // The saved token has expired (or was cleared) since the page loaded.
+    window.dispatchEvent(new Event(SIGNED_OUT_EVENT));
+    throw new ApiError(401, common.sessionExpired);
+  }
   if (auth && session?.token) headers.Authorization = `Bearer ${session.token}`;
 
   let res;

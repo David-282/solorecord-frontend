@@ -12,6 +12,7 @@ export const common = {
   fallbackError:
     "We couldn't complete that. Try again, and contact your facility administrator if it keeps happening.",
   networkError: "Can't reach SoloRecord. Check your connection and try again.",
+  sessionExpired: 'Your session has expired. Sign in again.',
 };
 
 export const auth = {
