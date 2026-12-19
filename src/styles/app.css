@@ -91,3 +91,19 @@ textarea.input { resize: vertical; }
   .topbar { padding: 12px 16px; }
   .topbar__email { display: none; }
 }
+
+/* Shared states */
+.loading { display: flex; align-items: center; gap: 10px; color: var(--ink-muted); font-size: 14px; padding: 8px 0; }
+.loading__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .loading__dot { animation: none; } }
+.alert--block { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.empty__title { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+
+/* Status badges: amber open, indigo escalated, grey dismissed, teal reopened. Red is only for danger. */
+.status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.status--amber { background: #FFF1D6; color: #7A4B00; }
+.status--indigo { background: #E4E8FF; color: var(--brand); }
+.status--grey { background: #E9EAF0; color: #464A5E; }
+.status--teal { background: #D8F3F0; color: #0B5F58; }
+.status--green { background: #DDF3E4; color: #17603A; }

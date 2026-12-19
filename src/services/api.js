@@ -44,9 +44,11 @@ export function clearSession() {
 }
 
 export class ApiError extends Error {
-  constructor(status, message) {
+  // fieldErrors is the backend's { field: message } map from a failed validation, or null.
+  constructor(status, message, fieldErrors = null) {
     super(message);
     this.status = status;
+    this.fieldErrors = fieldErrors;
   }
 }
 
@@ -97,7 +99,9 @@ export async function request(path, { method = 'GET', body, auth = true } = {}) 
       clearSession();
       window.dispatchEvent(new Event(SIGNED_OUT_EVENT));
     }
-    throw new ApiError(res.status, message);
+    const fieldErrors =
+      data && typeof data === 'object' && data.errors && typeof data.errors === 'object' ? data.errors : null;
+    throw new ApiError(res.status, message, fieldErrors);
   }
   return data;
 }
