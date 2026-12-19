@@ -12,6 +12,14 @@ export const common = {
   fallbackError:
     "We couldn't complete that. Try again, and contact your facility administrator if it keeps happening.",
   networkError: "Can't reach SoloRecord. Check your connection and try again.",
+  sessionExpired: 'Your session has expired. Sign in again.',
+  retry: 'Try again',
+  forbiddenTitle: "You don't have access to this page",
+  forbiddenBody: 'Your role cannot open this page. Use the menu to go to a page you can use.',
+  menu: 'Main menu',
+  openMenu: 'Open menu',
+  closeMenu: 'Close menu',
+  home: 'Home',
 };
 
 export const auth = {
@@ -108,6 +116,9 @@ export const admin = {
   submitted: 'Submitted',
   licenceNumber: 'Licence number',
   adminEmail: 'Administrator email',
+  adminName: 'Administrator',
+  adminPhone: 'Administrator phone',
+  address: 'Address',
   approve: 'Approve',
   reject: 'Reject',
   cancel: 'Cancel',
