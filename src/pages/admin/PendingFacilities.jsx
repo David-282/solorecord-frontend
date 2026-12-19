@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
 import { approveFacility, getPendingFacilities, rejectFacility } from '../../services/admin';
+import EmptyState from '../../components/ui/EmptyState';
+import ErrorState from '../../components/ui/ErrorState';
+import Loading from '../../components/ui/Loading';
+import Notice from '../../components/ui/Notice';
 import { admin as text } from '../../strings';
 
 function formatDate(value) {
@@ -15,17 +19,29 @@ export default function PendingFacilities() {
   const [actionError, setActionError] = useState('');
   const [notice, setNotice] = useState('');
 
+  const [attempt, setAttempt] = useState(0); // bump to reload the list
+
   useEffect(() => {
     let cancelled = false;
     getPendingFacilities()
-      .then((data) => !cancelled && setItems(data))
+      .then((data) => {
+        if (cancelled) return;
+        setLoadError('');
+        setItems(data);
+      })
       .catch((err) => {
         if (cancelled) return;
         setLoadError(err.message);
         setItems([]);
       });
     return () => { cancelled = true; };
-  }, []);
+  }, [attempt]);
+
+  function retry() {
+    setLoadError('');
+    setItems(null);
+    setAttempt((n) => n + 1);
+  }
 
   function open(id, mode) {
     setPanel({ id, mode });
@@ -64,10 +80,10 @@ export default function PendingFacilities() {
       <h1 className="page-title">{text.title}</h1>
       <p className="page-sub">{text.sub}</p>
 
-      {notice && <p className="notice" role="status">{notice}</p>}
-      {loadError && <p className="alert" role="alert">{loadError}</p>}
-      {items === null && <p className="page-sub">{text.loadingList}</p>}
-      {items && items.length === 0 && !loadError && <p className="empty">{text.empty}</p>}
+      <Notice>{notice}</Notice>
+      {loadError && <ErrorState message={loadError} onRetry={retry} />}
+      {items === null && <Loading label={text.loadingList} />}
+      {items && items.length === 0 && !loadError && <EmptyState>{text.empty}</EmptyState>}
 
       <ul className="card-list">
         {(items ?? []).map((f) => {
@@ -80,7 +96,10 @@ export default function PendingFacilities() {
               </div>
               <dl className="meta">
                 <div><dt>{text.licenceNumber}</dt><dd>{f.licenseNumber}</dd></div>
+                <div><dt>{text.address}</dt><dd>{[f.addressLine, f.lgaName, f.stateName].filter(Boolean).join(', ')}</dd></div>
+                <div><dt>{text.adminName}</dt><dd>{f.adminFullName}</dd></div>
                 <div><dt>{text.adminEmail}</dt><dd>{f.adminEmail}</dd></div>
+                <div><dt>{text.adminPhone}</dt><dd>{f.adminPhone}</dd></div>
               </dl>
 
               {!isOpen && (

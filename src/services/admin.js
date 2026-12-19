@@ -1,7 +1,8 @@
 import { request } from './api';
 
 // Super Admin only.
-// Returns [{ id, facilityName, licenseNumber, lgaId, adminEmail, submittedAt }]
+// Returns [{ id, facilityName, licenseNumber, addressLine, lgaId, lgaName, stateName,
+//   adminFullName, adminEmail, adminPhone, submittedAt }]
 export const getPendingFacilities = () => request('/admin/facilities/pending');
 
 export const approveFacility = (id) =>
