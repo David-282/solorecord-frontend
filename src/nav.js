@@ -3,10 +3,17 @@
 const HOME = { to: '/', label: 'Home', end: true };
 
 export const NAV_BY_ROLE = {
-  SUPER_ADMIN: [{ to: '/admin/facilities', label: 'Facility applications' }],
+  SUPER_ADMIN: [
+    { to: '/admin/facilities', label: 'Facility applications' },
+    { to: '/outbreak', label: 'Outbreak alerts' },
+    { to: '/admin/rules', label: 'Outbreak rules' },
+    { to: '/audit', label: 'Activity log' },
+  ],
   FACILITY_ADMIN: [
     { to: '/staff', label: 'Staff' },
     { to: '/lab/unrouted', label: 'Lab results' },
+    { to: '/outbreak', label: 'Outbreak alerts' },
+    { to: '/audit', label: 'Activity log' },
   ],
   DOCTOR: [HOME],
   LAB_TECHNICIAN: [HOME],

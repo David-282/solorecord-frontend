@@ -10,6 +10,9 @@ import PendingFacilities from './pages/admin/PendingFacilities';
 import AddStaff from './pages/facility/AddStaff';
 import StaffList from './pages/facility/StaffList';
 import UnroutedResults from './pages/facility/UnroutedResults';
+import AuditLog from './pages/audit/AuditLog';
+import OutbreakAlerts from './pages/outbreak/OutbreakAlerts';
+import OutbreakRules from './pages/outbreak/OutbreakRules';
 
 export default function App() {
   return (
@@ -23,6 +26,11 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route element={<ProtectedRoute roles={['SUPER_ADMIN']} />}>
             <Route path="/admin/facilities" element={<PendingFacilities />} />
+            <Route path="/admin/rules" element={<OutbreakRules />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['FACILITY_ADMIN', 'SUPER_ADMIN']} />}>
+            <Route path="/outbreak" element={<OutbreakAlerts />} />
+            <Route path="/audit" element={<AuditLog />} />
           </Route>
           <Route element={<ProtectedRoute roles={['FACILITY_ADMIN']} />}>
             <Route path="/staff" element={<StaffList />} />
