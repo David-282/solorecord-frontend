@@ -4,7 +4,10 @@ const HOME = { to: '/', label: 'Home', end: true };
 
 export const NAV_BY_ROLE = {
   SUPER_ADMIN: [{ to: '/admin/facilities', label: 'Facility applications' }],
-  FACILITY_ADMIN: [HOME],
+  FACILITY_ADMIN: [
+    { to: '/staff', label: 'Staff' },
+    { to: '/lab/unrouted', label: 'Lab results' },
+  ],
   DOCTOR: [HOME],
   LAB_TECHNICIAN: [HOME],
   PATIENT: [HOME],

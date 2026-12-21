@@ -10,6 +10,9 @@ const TONES = {
   ACTIVE: ['green', 'Active'],
   INACTIVE: ['grey', 'Inactive'],
   PENDING_VERIFICATION: ['amber', 'Pending verification'],
+  // lab results
+  POSITIVE: ['amber', 'Positive'],
+  NEGATIVE: ['green', 'Negative'],
   // access grants
   GRANTED: ['green', 'Granted'],
   PENDING: ['amber', 'Pending'],

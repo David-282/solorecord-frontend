@@ -7,6 +7,9 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import PendingFacilities from './pages/admin/PendingFacilities';
+import AddStaff from './pages/facility/AddStaff';
+import StaffList from './pages/facility/StaffList';
+import UnroutedResults from './pages/facility/UnroutedResults';
 
 export default function App() {
   return (
@@ -20,6 +23,11 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route element={<ProtectedRoute roles={['SUPER_ADMIN']} />}>
             <Route path="/admin/facilities" element={<PendingFacilities />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['FACILITY_ADMIN']} />}>
+            <Route path="/staff" element={<StaffList />} />
+            <Route path="/staff/new" element={<AddStaff />} />
+            <Route path="/lab/unrouted" element={<UnroutedResults />} />
           </Route>
         </Route>
       </Route>
