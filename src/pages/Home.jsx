@@ -8,6 +8,7 @@ export default function Home() {
   const { session } = useAuth();
 
   if (session.role === 'SUPER_ADMIN') return <Navigate to="/admin/facilities" replace />;
+  if (session.role === 'FACILITY_ADMIN') return <Navigate to="/staff" replace />;
 
   return (
     <>
