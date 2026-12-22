@@ -15,6 +15,8 @@ function friendlyError(err) {
   return common.fallbackError;
 }
 
+const isNotActive = (err) => err instanceof ApiError && err.status === 403;
+
 export default function Login() {
   const { session, login } = useAuth();
   const navigate = useNavigate();
@@ -22,6 +24,7 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [notActive, setNotActive] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const destination = location.state?.from?.pathname || '/';
@@ -30,12 +33,14 @@ export default function Login() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+    setNotActive(false);
     setBusy(true);
     try {
       await login(email.trim(), password);
       navigate(destination, { replace: true });
     } catch (err) {
       setError(friendlyError(err));
+      setNotActive(isNotActive(err));
     } finally {
       setBusy(false);
     }
@@ -47,6 +52,8 @@ export default function Login() {
       lead={text.lead}
       footer={
         <>
+          {text.newPatient} <Link to="/register">{text.registerLink}</Link>
+          <br />
           {text.notRegistered} <Link to="/apply">{text.applyLink}</Link>
           <br />
           {text.approved} <Link to="/activate">{text.activateLink}</Link>
@@ -57,6 +64,13 @@ export default function Login() {
       <p className="auth__sub">{text.sub}</p>
       <form onSubmit={handleSubmit} noValidate>
         {error && <p className="alert" role="alert">{error}</p>}
+        {notActive && (
+          <p className="hint hint--left">
+            <Link to="/verify" state={{ email: email.trim() }}>{text.verifyLink}</Link>
+            {' · '}
+            <Link to="/activate">{text.activateNow}</Link>
+          </p>
+        )}
         <Field label={text.emailLabel} type="email" autoComplete="username" placeholder={text.emailPlaceholder}
           value={email} onChange={(e) => setEmail(e.target.value)} required />
         <Field label={text.passwordLabel} type="password" autoComplete="current-password" placeholder={text.passwordPlaceholder}

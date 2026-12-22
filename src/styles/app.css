@@ -162,3 +162,8 @@ textarea.input { resize: vertical; }
 .table__nowrap { white-space: nowrap; }
 .pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
 .pager__info { color: var(--ink-muted); font-size: 14px; }
+
+/* Patient sign-up */
+.gate { padding: 48px 24px; max-width: 520px; margin: 0 auto; }
+.hint--left { text-align: left; margin: -8px 0 16px; }
+.link-btn--light { color: #fff; font-weight: 800; }
