@@ -6,7 +6,7 @@ import ErrorState from '../../components/ui/ErrorState';
 import Loading from '../../components/ui/Loading';
 import { AUDIT_ACTION_LABELS } from '../../constants';
 import { useAuth } from '../../hooks/useAuth';
-import { getFacilityAudit, searchAudit } from '../../services/audit';
+import { getFacilityAudit, getMyAudit, searchAudit } from '../../services/audit';
 import { audit as text } from '../../strings';
 import { formatDateTime } from '../../utils/format';
 
@@ -17,6 +17,8 @@ const EMPTY = { action: '', from: '', to: '', patientId: '', actorUserId: '' };
 export default function AuditLog() {
   const { session } = useAuth();
   const isSuper = session.role === 'SUPER_ADMIN';
+  const isPatient = session.role === 'PATIENT';
+  const isCompact = !isSuper && !isPatient; // facility admins already know the facility
   const [draft, setDraft] = useState(EMPTY); // what the filter form shows
   const [applied, setApplied] = useState(EMPTY); // what the list was loaded with
   const [filterErrors, setFilterErrors] = useState({});
@@ -34,7 +36,9 @@ export default function AuditLog() {
           to: applied.to && `${applied.to}T23:59:59`,
           page,
         })
-      : getFacilityAudit(page);
+      : isPatient
+        ? getMyAudit(page)
+        : getFacilityAudit(page);
     request
       .then((result) => {
         if (cancelled) return;
@@ -47,7 +51,7 @@ export default function AuditLog() {
         setData({ content: [], page: 0, totalPages: 0, totalElements: 0 });
       });
     return () => { cancelled = true; };
-  }, [isSuper, applied, page, attempt]);
+  }, [isSuper, isPatient, applied, page, attempt]);
 
   function goTo(next) {
     setData(null);
@@ -89,7 +93,7 @@ export default function AuditLog() {
   return (
     <>
       <h1 className="page-title">{text.title}</h1>
-      <p className="page-sub">{isSuper ? text.subSuper : text.subFacility}</p>
+      <p className="page-sub">{isSuper ? text.subSuper : isPatient ? text.subPatient : text.subFacility}</p>
 
       {isSuper && (
         <form className="filters filters--grid" onSubmit={applyFilters} noValidate>
@@ -121,7 +125,7 @@ export default function AuditLog() {
                   <th scope="col">{text.when}</th>
                   <th scope="col">{text.who}</th>
                   <th scope="col">{text.action}</th>
-                  {isSuper && <th scope="col">{text.facility}</th>}
+                  {!isCompact && <th scope="col">{text.facility}</th>}
                   <th scope="col">{text.details}</th>
                 </tr>
               </thead>
@@ -131,7 +135,7 @@ export default function AuditLog() {
                     <td className="table__nowrap">{formatDateTime(e.timestamp)}</td>
                     <td>{e.actorName || text.system}</td>
                     <td>{AUDIT_ACTION_LABELS[e.action] ?? e.action}</td>
-                    {isSuper && <td>{e.facilityName}</td>}
+                    {!isCompact && <td>{e.facilityName}</td>}
                     <td>{e.details}</td>
                   </tr>
                 ))}
