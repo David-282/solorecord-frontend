@@ -167,3 +167,22 @@ textarea.input { resize: vertical; }
 .gate { padding: 48px 24px; max-width: 520px; margin: 0 auto; }
 .hint--left { text-align: left; margin: -8px 0 16px; }
 .link-btn--light { color: #fff; font-weight: 800; }
+
+/* Patient pages */
+.group-title { margin: 32px 0 12px; font-size: 18px; font-weight: 800; color: var(--ink); }
+.section-empty { margin: 0 0 8px; color: var(--ink-muted); }
+.entry__notes { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.entry__by { margin: 12px 0 0; color: var(--ink-muted); font-size: 14px; }
+.print-only { display: none; }
+
+@media print {
+  .side, .mobilebar, .scrim, .skip-link, .no-print, .page-head .page-title { display: none !important; }
+  .print-only { display: block; }
+  .app { background: #fff; }
+  .app__main { margin: 0; padding: 0; max-width: none; }
+  .print-header { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #000; color: #000; }
+  .print-header p { margin: 0; }
+  .print-header__title { font-size: 20px; font-weight: 800; }
+  .fac-card { break-inside: avoid; box-shadow: none; border-color: #999; }
+  .group-title { break-after: avoid; margin-top: 20px; }
+}
