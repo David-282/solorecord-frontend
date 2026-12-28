@@ -15,6 +15,9 @@ import AddStaff from './pages/facility/AddStaff';
 import StaffList from './pages/facility/StaffList';
 import UnroutedResults from './pages/facility/UnroutedResults';
 import AuditLog from './pages/audit/AuditLog';
+import AccessGrants from './pages/patient/AccessGrants';
+import MyRecord from './pages/patient/MyRecord';
+import MyResults from './pages/patient/MyResults';
 import OutbreakAlerts from './pages/outbreak/OutbreakAlerts';
 import OutbreakRules from './pages/outbreak/OutbreakRules';
 
@@ -41,7 +44,14 @@ export default function App() {
             </Route>
             <Route element={<ProtectedRoute roles={['FACILITY_ADMIN', 'SUPER_ADMIN']} />}>
               <Route path="/outbreak" element={<OutbreakAlerts />} />
+            </Route>
+            <Route element={<ProtectedRoute roles={['FACILITY_ADMIN', 'SUPER_ADMIN', 'PATIENT']} />}>
               <Route path="/audit" element={<AuditLog />} />
+            </Route>
+            <Route element={<ProtectedRoute roles={['PATIENT']} />}>
+              <Route path="/record" element={<MyRecord />} />
+              <Route path="/results" element={<MyResults />} />
+              <Route path="/access" element={<AccessGrants />} />
             </Route>
             <Route element={<ProtectedRoute roles={['FACILITY_ADMIN']} />}>
               <Route path="/staff" element={<StaffList />} />

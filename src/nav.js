@@ -17,5 +17,10 @@ export const NAV_BY_ROLE = {
   ],
   DOCTOR: [HOME],
   LAB_TECHNICIAN: [HOME],
-  PATIENT: [HOME],
+  PATIENT: [
+    { to: '/record', label: 'My record' },
+    { to: '/results', label: 'Lab results' },
+    { to: '/access', label: 'Access' },
+    { to: '/audit', label: 'Activity' },
+  ],
 };
