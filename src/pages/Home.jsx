@@ -9,6 +9,7 @@ export default function Home() {
 
   if (session.role === 'SUPER_ADMIN') return <Navigate to="/admin/facilities" replace />;
   if (session.role === 'FACILITY_ADMIN') return <Navigate to="/staff" replace />;
+  if (session.role === 'DOCTOR') return <Navigate to="/patients" replace />;
   if (session.role === 'PATIENT') return <Navigate to="/record" replace />;
 
   return (
