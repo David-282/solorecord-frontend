@@ -41,7 +41,7 @@ export default function MyPatients() {
   const pending = (grants ?? []).filter((g) => g.status === 'PENDING');
   const history = (grants ?? []).filter((g) => g.status === 'DENIED' || g.status === 'REVOKED');
 
-  const card = (g, note) => (
+  const card = (g, note, action) => (
     <li key={g.grantId} className="fac-card">
       <div className="fac-card__head">
         <h3 className="fac-card__name">{g.patientName}</h3>
@@ -52,6 +52,7 @@ export default function MyPatients() {
         <div><dt>{text.requested}</dt><dd>{formatDateTime(g.createdAt)}</dd></div>
       </dl>
       {note && <p className="alert-card__note">{note}</p>}
+      {action}
     </li>
   );
 
@@ -71,7 +72,9 @@ export default function MyPatients() {
         <>
           <h2 className="group-title">{text.granted}</h2>
           {granted.length === 0 ? <p className="section-empty">{text.noGranted}</p> : (
-            <ul className="card-list">{granted.map((g) => card(g))}</ul>
+            <ul className="card-list">{granted.map((g) => card(g, null, (
+              <div className="actions"><Link to={`/patients/${g.patientId}`} className="btn btn--sm">{text.open}</Link></div>
+            )))}</ul>
           )}
 
           <h2 className="group-title">{text.pending}</h2>

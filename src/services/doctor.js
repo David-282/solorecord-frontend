@@ -27,3 +27,29 @@ export const markReviewed = (resultId) => request(`/lab/results/${resultId}/revi
 // Orders this doctor placed, newest first. status is PENDING or FULFILLED, or leave it out for both.
 // patientName is masked once access has ended.
 export const getMyOrders = (status) => request(`/lab/orders/mine${status ? `?status=${status}` : ''}`);
+
+// A patient's full record, from every facility: { patientId, diagnoses, prescriptions, allergies, visitNotes }.
+// Answers 403 when the doctor has no active access. The view is written to the audit log.
+export const getPatientRecord = (patientId) => request(`/clinical/patients/${patientId}/record`);
+
+// The patient's completed lab results. Same 403 rule.
+export const getPatientResults = (patientId) => request(`/lab/patients/${patientId}/results`);
+
+// Entries can only be added, never changed or deleted. Each answers 201 with the new entry.
+// testResultId must be a completed result of this patient, diagnosisId one of this patient's diagnoses.
+export const addDiagnosis = (patientId, { condition, notes, testResultId }) =>
+  request(`/clinical/patients/${patientId}/diagnoses`, { method: 'POST', body: { condition, notes, testResultId } });
+
+export const addPrescription = (patientId, { medication, dosage, duration, diagnosisId }) =>
+  request(`/clinical/patients/${patientId}/prescriptions`, { method: 'POST', body: { medication, dosage, duration, diagnosisId } });
+
+export const addAllergy = (patientId, { allergen, severity }) =>
+  request(`/clinical/patients/${patientId}/allergies`, { method: 'POST', body: { allergen, severity } });
+
+// Every vital is optional, only notes is required.
+export const addVisitNote = (patientId, body) =>
+  request(`/clinical/patients/${patientId}/visit-notes`, { method: 'POST', body });
+
+// testType is one of the TEST_TYPE_LABELS keys. otherTestName is required when it is OTHER.
+export const createOrder = ({ patientId, testType, otherTestName, notes }) =>
+  request('/lab/orders', { method: 'POST', body: { patientId, testType, otherTestName, notes } });
