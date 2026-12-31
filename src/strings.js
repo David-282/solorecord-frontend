@@ -147,6 +147,79 @@ export const home = {
   comingSoon: (role) => `${role} tools are coming soon.`,
 };
 
+export const findPatient = {
+  title: 'Find a patient',
+  sub: "Enter the patient's national ID and date of birth. If they are on SoloRecord you can ask for access to their record.",
+  nationalId: 'National ID',
+  dateOfBirth: 'Date of birth',
+  search: 'Search',
+  searching: 'Searching…',
+  fieldErrors: {
+    nationalId: "Enter the patient's national ID.",
+    dateOfBirth: 'Pick a date of birth.',
+    dateInFuture: 'Date of birth must be in the past.',
+  },
+  found: 'Patient found',
+  foundHint: "Their name is hidden until they approve your request. Check that this is the right person before you ask.",
+  requestAccess: 'Request access',
+  requesting: 'Requesting…',
+  requested: 'Access requested. The patient has been notified and needs to approve it. You can follow it under My patients.',
+  viewPatients: 'Go to My patients',
+};
+
+export const myPatients = {
+  title: 'My patients',
+  sub: 'Patients you have asked for access to. You can only open a record once the patient has approved.',
+  find: 'Find a patient',
+  loading: 'Loading your patients…',
+  loadError: "Couldn't load your patients.",
+  empty: "You haven't asked any patient for access yet.",
+  emptyAction: 'Find a patient',
+  granted: 'Access approved',
+  pending: 'Waiting for the patient',
+  history: 'Past requests',
+  noGranted: 'No patient has approved access yet.',
+  noPending: 'No requests are waiting.',
+  requested: 'Requested',
+  facility: 'Facility',
+  pendingNote: 'The patient has not decided yet.',
+  deniedNote: 'The patient said no.',
+  revokedNote: 'The patient took their access back.',
+};
+
+export const toReview = {
+  title: 'Results to review',
+  sub: 'Lab results sent to you. A result only shows while the patient still lets you see their record.',
+  filter: 'Show',
+  filterOptions: { UNREVIEWED: 'Not yet reviewed', REVIEWED: 'Reviewed', ALL: 'All' },
+  loading: 'Loading results…',
+  loadError: "Couldn't load your results.",
+  empty: { UNREVIEWED: 'Nothing is waiting for your review.', REVIEWED: "You haven't reviewed any results yet.", ALL: 'No results have been sent to you yet.' },
+  patient: 'Patient',
+  result: 'Result',
+  enteredBy: 'Entered by',
+  completed: 'Completed',
+  facility: 'Facility',
+  reviewedOn: (date) => `Reviewed ${date}`,
+  markReviewed: 'Mark as reviewed',
+  working: 'Saving…',
+  marked: (patient) => `Marked ${patient}'s result as reviewed.`,
+};
+
+export const myOrders = {
+  title: 'My orders',
+  sub: 'Lab tests you have ordered. Once a patient takes their access back, their name is hidden here.',
+  filter: 'Show',
+  filterOptions: { ALL: 'All', PENDING: 'Waiting for the lab', FULFILLED: 'Done' },
+  loading: 'Loading orders…',
+  loadError: "Couldn't load your orders.",
+  empty: { ALL: "You haven't ordered any tests yet.", PENDING: 'No orders are waiting for the lab.', FULFILLED: 'No orders are done yet.' },
+  patient: 'Patient',
+  notes: 'Notes',
+  ordered: 'Ordered',
+  facility: 'Facility',
+};
+
 export const staff = {
   title: 'Staff',
   sub: 'Add doctors and lab technicians to your facility, and turn off access for anyone who leaves.',
