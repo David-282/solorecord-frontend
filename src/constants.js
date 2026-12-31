@@ -47,6 +47,7 @@ export const AUDIT_ACTION_LABELS = {
   TEST_RESULT_ENTERED: 'Test result entered',
   TEST_RESULT_COMPLETED: 'Test result completed',
   TEST_RESULT_ROUTED: 'Test result assigned to a doctor',
+  TEST_RESULT_REVIEWED: 'Test result reviewed',
   FACILITY_APPROVED: 'Facility approved',
   FACILITY_REJECTED: 'Facility rejected',
   STAFF_ONBOARDED: 'Staff added',
