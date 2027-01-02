@@ -13,6 +13,7 @@ const TONES = {
   // lab results
   POSITIVE: ['amber', 'Positive'],
   NEGATIVE: ['green', 'Negative'],
+  DRAFT: ['amber', 'Draft'],
   // lab orders
   FULFILLED: ['green', 'Done'],
   // access grants
