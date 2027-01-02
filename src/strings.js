@@ -667,3 +667,19 @@ export const labResults = {
   draft: 'Draft',
   done: (test, patient) => `${test} result for ${patient} is complete.`,
 };
+
+export const walkIn = {
+  title: 'Walk-in test',
+  sub: "For a test nobody ordered. Find the patient by national ID and date of birth, then enter the result.",
+  patientFound: 'Patient found',
+  checkPatient: 'Their name is partly hidden. Check that this is the right person before you enter a result.',
+  testType: 'Test',
+  selectTest: 'Select a test',
+  otherTestName: 'Name of the test',
+  errors: { testType: 'Select a test.', otherTestName: 'Enter the name of the test.' },
+  lockedNote: 'The test is fixed once a draft is saved. To change it, complete this one and start another.',
+  routingNote: 'Nobody reviews a walk-in result until a facility admin sends it to a doctor.',
+  completed: (test) => `${test} result is complete.`,
+  another: 'Enter another walk-in test',
+  viewResults: 'Go to My results',
+};
