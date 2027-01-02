@@ -6,6 +6,7 @@ import { TEST_TYPE_LABELS } from '../../constants';
 import { addAllergy, addDiagnosis, addPrescription, addVisitNote, createOrder } from '../../services/doctor';
 import { recordForms as text } from '../../strings';
 import { focusFirst } from '../../utils/forms';
+import { testName } from '../../utils/labels';
 
 // The shared frame for every "add" form: validates, sends, shows the backend's errors under the right
 // field, and tells the page when it saved. `fields` is a function that draws the inputs.
@@ -90,7 +91,6 @@ export function DiagnosisForm({ patientId, results, onSaved, onCancel }) {
   );
 }
 
-const testName = (r) => (r.testType === 'OTHER' && r.otherTestName ? r.otherTestName : TEST_TYPE_LABELS[r.testType] ?? r.testType);
 const resultLabel = (r) => `${testName(r)} · ${r.positive == null ? '' : r.positive ? 'Positive' : 'Negative'} · ${new Date(r.completedAt).toLocaleDateString(undefined, { dateStyle: 'medium' })}`;
 
 export function PrescriptionForm({ patientId, diagnoses, onSaved, onCancel }) {
@@ -239,7 +239,7 @@ export function OrderForm({ patientId, onSaved, onCancel }) {
             {Object.entries(TEST_TYPE_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </SelectField>
           {form.testType === 'OTHER' && (
-            <Field label={t.otherTestName} name="otherTestName" value={form.otherTestName} onChange={set('otherTestName')} error={errors.otherTestName} maxLength={255} />
+            <Field label={t.otherTestName} name="otherTestName" value={form.otherTestName} onChange={set('otherTestName')} error={errors.otherTestName} maxLength={100} />
           )}
           <TextAreaField label={t.notes} name="notes" value={form.notes} onChange={set('notes')} error={errors.notes} maxLength={1000} />
         </>

@@ -3,12 +3,10 @@ import EmptyState from '../../components/ui/EmptyState';
 import ErrorState from '../../components/ui/ErrorState';
 import Loading from '../../components/ui/Loading';
 import StatusBadge from '../../components/ui/StatusBadge';
-import { TEST_TYPE_LABELS } from '../../constants';
 import { getMyOrders } from '../../services/doctor';
 import { myOrders as text } from '../../strings';
 import { formatDateTime } from '../../utils/format';
-
-const testName = (o) => (o.testType === 'OTHER' && o.otherTestName ? o.otherTestName : TEST_TYPE_LABELS[o.testType] ?? o.testType);
+import { testName } from '../../utils/labels';
 
 export default function MyOrders() {
   const [filter, setFilter] = useState('ALL'); // ALL | PENDING | FULFILLED

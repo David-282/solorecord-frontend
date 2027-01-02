@@ -6,14 +6,13 @@ import ErrorState from '../../components/ui/ErrorState';
 import Loading from '../../components/ui/Loading';
 import Notice from '../../components/ui/Notice';
 import StatusBadge from '../../components/ui/StatusBadge';
-import { TEST_TYPE_LABELS } from '../../constants';
 import { getMyGrants, getPatientRecord, getPatientResults } from '../../services/doctor';
 import { patientRecord as text } from '../../strings';
 import { formatDateTime } from '../../utils/format';
+import { testName } from '../../utils/labels';
 import { isRecordEmpty } from '../../utils/record';
 import { AllergyForm, DiagnosisForm, OrderForm, PrescriptionForm, VisitNoteForm } from './RecordForms';
 
-const testName = (r) => (r.testType === 'OTHER' && r.otherTestName ? r.otherTestName : TEST_TYPE_LABELS[r.testType] ?? r.testType);
 const byNewest = (a, b) => new Date(b.completedAt ?? b.enteredAt) - new Date(a.completedAt ?? a.enteredAt);
 
 export default function PatientRecord() {
