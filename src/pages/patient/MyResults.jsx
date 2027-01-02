@@ -3,12 +3,10 @@ import EmptyState from '../../components/ui/EmptyState';
 import ErrorState from '../../components/ui/ErrorState';
 import Loading from '../../components/ui/Loading';
 import StatusBadge from '../../components/ui/StatusBadge';
-import { TEST_TYPE_LABELS } from '../../constants';
 import { getMyResults } from '../../services/record';
 import { results as text } from '../../strings';
 import { formatDateTime } from '../../utils/format';
-
-const testName = (r) => (r.testType === 'OTHER' && r.otherTestName ? r.otherTestName : TEST_TYPE_LABELS[r.testType] ?? r.testType);
+import { testName } from '../../utils/labels';
 
 export default function MyResults() {
   const [results, setResults] = useState(null); // null while loading

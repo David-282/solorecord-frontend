@@ -4,15 +4,13 @@ import ErrorState from '../../components/ui/ErrorState';
 import Loading from '../../components/ui/Loading';
 import Notice from '../../components/ui/Notice';
 import StatusBadge from '../../components/ui/StatusBadge';
-import { TEST_TYPE_LABELS } from '../../constants';
 import { getStaff, getUnroutedResults, routeResult } from '../../services/facility';
 import { unrouted as text } from '../../strings';
+import { testName } from '../../utils/labels';
 
 function formatDate(value) {
   return value ? new Date(value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '';
 }
-
-const testName = (r) => (r.testType === 'OTHER' && r.otherTestName ? r.otherTestName : TEST_TYPE_LABELS[r.testType] ?? r.testType);
 
 export default function UnroutedResults() {
   const [results, setResults] = useState(null); // null while loading
