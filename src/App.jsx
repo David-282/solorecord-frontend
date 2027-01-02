@@ -21,6 +21,8 @@ import MyResults from './pages/patient/MyResults';
 import OutbreakAlerts from './pages/outbreak/OutbreakAlerts';
 import OutbreakRules from './pages/outbreak/OutbreakRules';
 import FindPatient from './pages/doctor/FindPatient';
+import LabOrders from './pages/lab/LabOrders';
+import LabResults from './pages/lab/LabResults';
 import MyOrders from './pages/doctor/MyOrders';
 import PatientRecord from './pages/doctor/PatientRecord';
 import MyPatients from './pages/doctor/MyPatients';
@@ -64,6 +66,10 @@ export default function App() {
               <Route path="/patients/:patientId" element={<PatientRecord />} />
               <Route path="/results/review" element={<ResultsToReview />} />
               <Route path="/orders" element={<MyOrders />} />
+            </Route>
+            <Route element={<ProtectedRoute roles={['LAB_TECHNICIAN']} />}>
+              <Route path="/lab/orders" element={<LabOrders />} />
+              <Route path="/lab/results" element={<LabResults />} />
             </Route>
             <Route element={<ProtectedRoute roles={['FACILITY_ADMIN']} />}>
               <Route path="/staff" element={<StaffList />} />

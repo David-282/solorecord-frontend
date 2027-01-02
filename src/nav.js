@@ -1,6 +1,5 @@
 // The side menu for each role. Add a page here when its route exists, and it shows up
 // for that role only. Routes are guarded separately in App.jsx.
-const HOME = { to: '/', label: 'Home', end: true };
 
 export const NAV_BY_ROLE = {
   SUPER_ADMIN: [
@@ -21,7 +20,10 @@ export const NAV_BY_ROLE = {
     { to: '/results/review', label: 'Results to review' },
     { to: '/orders', label: 'My orders' },
   ],
-  LAB_TECHNICIAN: [HOME],
+  LAB_TECHNICIAN: [
+    { to: '/lab/orders', label: 'Orders' },
+    { to: '/lab/results', label: 'My results' },
+  ],
   PATIENT: [
     { to: '/record', label: 'My record' },
     { to: '/results', label: 'Lab results' },
