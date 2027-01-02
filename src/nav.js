@@ -22,6 +22,7 @@ export const NAV_BY_ROLE = {
   ],
   LAB_TECHNICIAN: [
     { to: '/lab/orders', label: 'Orders' },
+    { to: '/lab/walk-in', label: 'Walk-in test' },
     { to: '/lab/results', label: 'My results' },
   ],
   PATIENT: [

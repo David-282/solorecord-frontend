@@ -20,3 +20,8 @@ export const updateResult = (resultId, { resultValue, positive }) =>
 
 // Makes a draft final. It is then visible to the doctor, and the order is marked done.
 export const completeResult = (resultId) => request(`/lab/results/${resultId}/complete`, { method: 'PATCH' });
+
+// Saves a draft for a walk-in test, one that no doctor ordered. The patient must have finished their profile (404 if not).
+// testType is a TEST_TYPE_LABELS key, otherTestName is required when it is OTHER (up to 100 characters).
+export const enterWalkInResult = ({ patientId, testType, otherTestName, resultValue, positive }) =>
+  request('/lab/results', { method: 'POST', body: { patientId, testType, otherTestName, resultValue, positive } });
